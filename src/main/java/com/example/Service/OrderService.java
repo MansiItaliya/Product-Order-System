@@ -73,5 +73,9 @@ public class OrderService {
 
 	public Page<Product> searchProduct(Pageable pageable) {
 	 return productRepository.findAll(pageable);
-	}	
+	}
+
+	public List<Order> getOrder() {
+		 return orderRepository.findAll();
+	}		
 }

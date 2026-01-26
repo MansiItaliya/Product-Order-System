@@ -71,13 +71,13 @@ public class HandleGlobalException {
 	}	
 	
 	@ExceptionHandler(HttpMessageNotReadableException.class)
-	public ResponseEntity<ApiError> handleUserAuthenticationException(HttpMessageNotReadableException ex,HttpServletRequest request){
+	public ResponseEntity<ApiError> handleReadableException(HttpMessageNotReadableException ex,HttpServletRequest request){
 		ApiError apiError=new ApiError(HttpStatus.BAD_REQUEST.value(),"MALFORMED JSON request",ex.getMessage(),request.getRequestURI());
 		return new ResponseEntity<>(apiError,HttpStatus.BAD_REQUEST);
 	}
 	
 	@ExceptionHandler(HttpMessageNotWritableException.class)
-	public ResponseEntity<ApiError> handleUserAuthenticationException(HttpMessageNotWritableException ex,HttpServletRequest request){
+	public ResponseEntity<ApiError> handleWritableException(HttpMessageNotWritableException ex,HttpServletRequest request){
 		ApiError apiError=new ApiError(HttpStatus.INTERNAL_SERVER_ERROR.value(),"Error Writing JSON Request",ex.getMessage(),request.getRequestURI());
 		return new ResponseEntity<>(apiError,HttpStatus.INTERNAL_SERVER_ERROR);
 	}

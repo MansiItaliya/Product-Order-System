@@ -74,4 +74,8 @@ public class OrderController {
 		return orderService.searchProduct(pageable) ;
 	}
 	
+	@GetMapping("/get-order")
+	public ResponseEntity<ApiResponse> getOrder(){
+		return new ResponseEntity<>(new ApiResponse(orderService.getOrder()),HttpStatus.OK);
+	}
 }

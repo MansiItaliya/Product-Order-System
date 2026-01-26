@@ -19,7 +19,7 @@ import jakarta.persistence.Table;
 @Table(name="product",
 	indexes = @Index(name="idx_product",columnList = "pname")
 )
-public class Product {
+public class Product extends Auditable{
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
