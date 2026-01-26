@@ -78,12 +78,10 @@ public class OrderService {
 	}
 
 	public List<Order> getTodayOrder() {
-		LocalDate today = LocalDate.now();
-		System.out.println("today : "+today);
-		LocalDateTime start = today.atStartOfDay();
-		System.out.println("today : "+start);
+		LocalDate today = LocalDate.now();		
+		LocalDateTime start = today.atStartOfDay();		
 		LocalDateTime end = today.plusDays(1).atStartOfDay(); 
-		System.out.println("today : "+end);
-		 return orderRepository.getTodayOrder(start,end);
+		
+		return orderRepository.getTodayOrder(start,end);
 	}		
 }
