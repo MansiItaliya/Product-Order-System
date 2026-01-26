@@ -1,5 +1,7 @@
 package com.example.Service;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -75,7 +77,13 @@ public class OrderService {
 	 return productRepository.findAll(pageable);
 	}
 
-	public List<Order> getOrder() {
-		 return orderRepository.findAll();
+	public List<Order> getTodayOrder() {
+		LocalDate today = LocalDate.now();
+		System.out.println("today : "+today);
+		LocalDateTime start = today.atStartOfDay();
+		System.out.println("today : "+start);
+		LocalDateTime end = today.plusDays(1).atStartOfDay(); 
+		System.out.println("today : "+end);
+		 return orderRepository.getTodayOrder(start,end);
 	}		
 }

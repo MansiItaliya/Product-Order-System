@@ -38,20 +38,4 @@ public class Auditable {
 		this.modifiedDate = modifiedDate;
 	}
 
-	public Long getCreatedDate() {
-		return createdDate;
-	}
-
-	public void setCreatedDate(Long createdDate) {
-		this.createdDate = createdDate;
-	}
-
-	public Long getModifiedDate() {
-		return modifiedDate;
-	}
-
-	public void setModifiedDate(Long modifiedDate) {
-		this.modifiedDate = modifiedDate;
-	}
-
 }
